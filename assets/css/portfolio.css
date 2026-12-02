@@ -342,7 +342,7 @@ a {
 
 .hero__lede {
   max-width: 790px;
-  margin: 32px 0 0;
+  margin: 16px 0 0;
   font-family: var(--serif);
   font-size: clamp(20px, 2vw, 28px);
   line-height: 1.42;
@@ -2732,7 +2732,7 @@ mark {
   }
 
   .hero__lede {
-    margin-top: 24px;
+    margin-top: 12px;
     font-size: 21px;
   }
 

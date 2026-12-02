@@ -239,6 +239,7 @@
     const clear = reporting.querySelector('[data-clear-filters]');
     const advancedFilters = Array.from(reporting.querySelectorAll('[data-advanced-filters]'));
     const params = new URLSearchParams(window.location.search);
+    const mobileReporting = window.matchMedia('(max-width: 760px)');
     const searchIndex = new Map();
     const originalOrder = new Map();
     const sourceLabels = new Map(
@@ -266,7 +267,7 @@
       source: params.get('outlet') || 'all',
       topic: params.get('topic') || 'all',
       query: params.get('q') || '',
-      extra: 0
+      additionalBatches: 0
     };
 
     const normalize = (value) => (value || '').toLowerCase().trim();
@@ -439,8 +440,9 @@
 
       const largeCard = matches.slice(0, 6).find((card) => card.dataset.large === 'true');
       if (largeCard) largeCard.classList.add('is-large');
-      const initialLimit = largeCard ? 5 : 6;
-      const limit = initialLimit + state.extra;
+      const batchSize = mobileReporting.matches ? 3 : 6;
+      const initialLimit = !mobileReporting.matches && largeCard ? 5 : batchSize;
+      const limit = initialLimit + state.additionalBatches * batchSize;
       matches.slice(0, limit).forEach((card) => {
         card.hidden = false;
         hydrateCardImage(card);
@@ -464,7 +466,7 @@
           state.source = 'all';
           state.topic = 'all';
         }
-        state.extra = 0;
+        state.additionalBatches = 0;
         render();
       });
     });
@@ -475,7 +477,7 @@
       search.addEventListener('input', async () => {
         state.query = search.value.trim();
         if (state.query) state.collection = 'all';
-        state.extra = 0;
+        state.additionalBatches = 0;
         render();
         if (state.query) {
           const currentQuery = state.query;
@@ -486,7 +488,7 @@
     }
 
     loadMore.addEventListener('click', () => {
-      state.extra += 6;
+      state.additionalBatches += 1;
       render({ updateHistory: false });
     });
 
@@ -495,11 +497,12 @@
       state.source = 'all';
       state.topic = 'all';
       state.query = '';
-      state.extra = 0;
+      state.additionalBatches = 0;
       search.value = '';
       render();
     });
 
+    mobileReporting.addEventListener('change', () => render({ updateHistory: false }));
     render({ updateHistory: false });
     if (state.query) loadSearchIndex().then(() => render({ updateHistory: false }));
   }

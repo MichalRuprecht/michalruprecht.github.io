@@ -17,6 +17,16 @@
     });
   }
 
+  const reloaded = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  if (reloaded && window.location.hash) {
+    window.addEventListener('pageshow', () => {
+      // Let the browser finish restoring the old scroll position before honoring the link.
+      window.requestAnimationFrame(() => {
+        document.querySelector(':target')?.scrollIntoView({ behavior: 'instant' });
+      });
+    }, { once: true });
+  }
+
   const siteHeader = document.querySelector('.site-header');
 
   if (siteHeader) {

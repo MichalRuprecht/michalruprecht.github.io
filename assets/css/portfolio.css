@@ -1297,7 +1297,14 @@ mark {
 }
 
 .site-footer__social {
+  flex-direction: column;
   margin-top: 30px;
+}
+
+.site-footer__social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: inherit;
 }
 
 .site-footer__newsletter {

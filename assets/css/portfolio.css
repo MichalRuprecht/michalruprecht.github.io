@@ -3243,3 +3243,100 @@ mark {
   }
 }
 
+
+
+/* Native system appearance: keep Safari Adaptive Dark Mode from recoloring
+   the authored palette. Light mode retains the original design. */
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8eee8;
+    --ink-soft: #bdcdc4;
+    --paper: #192823;
+    --paper-light: #14201d;
+    --white: #20302b;
+    --highlight: #dfff70;
+    --terracotta: #efa68b;
+    --cobalt: #9abff5;
+    --line: rgba(213, 232, 220, 0.25);
+    --muted: #a8bcb1;
+    --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    --dark-forest: #102925;
+    --on-dark: #edf3ed;
+    --on-accent: #102925;
+  }
+
+  html { background: var(--paper-light); }
+  .site-header, .clip-page .site-header, .legacy-page .site-header {
+    background: rgba(20, 32, 29, 0.96);
+  }
+  .portfolio-switcher { background: #253630; }
+  .hero {
+    background-image: linear-gradient(rgba(220, 240, 225, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(220, 240, 225, 0.045) 1px, transparent 1px);
+  }
+  .hero::after { opacity: 0.35; }
+  .hero__current, .personal-notes__ceramics-copy, .contact-card__save,
+  .newsletter-card .button--primary,
+  .clip-page .clip-action-btn--primary, .clip-page .clip-action-btn--secondary,
+  .clip-page .clip-companion-link,
+  .clip-page .clip-companion-link:hover .clip-companion-link__icon,
+  .clip-page .clip-companion-link:focus .clip-companion-link__icon,
+  .clip-page .clip-audio-player__toggle:not(:disabled):hover,
+  .clip-page .clip-audio-player__toggle:not(:disabled):focus-visible,
+  .clip-page .clip-audio-player__skip:not(:disabled):hover,
+  .clip-page .clip-audio-player__skip:not(:disabled):focus-visible {
+    color: var(--on-accent);
+  }
+  ::selection { color: var(--on-accent); }
+  mark { background: linear-gradient(transparent 56%, #53672c 56%); }
+  .hero__current, .contact-card__save { box-shadow: 6px 6px 0 #080f0d; }
+  .credentials, .credentials__band--work, .site-footer, .contact-card__identity {
+    --ink: #102925;
+    --ink-soft: #c4d5cb;
+    --white: #edf3ed;
+    color: var(--on-dark);
+    background: var(--dark-forest);
+  }
+  .credentials__band--overview, .credentials__band--places { background: #25352e; }
+  .personal-notes { background: #352c26; }
+  .personal-notes__list, .personal-notes__list li { border-color: var(--line); }
+  .personal-notes__ceramics { color: var(--on-dark); }
+  .credential-memory__photo { border-color: #d6d8cf; background: #d6d8cf; }
+  .site-footer .eyebrow { color: #c4d5cb; }
+  .clip-page main {
+    background-image: linear-gradient(rgba(220, 240, 225, 0.04) 1px, transparent 1px);
+  }
+  .clip-page .clip-action-btn:hover, .clip-page .clip-action-btn:focus,
+  .clip-page .clip-companion-link:hover, .clip-page .clip-companion-link:focus,
+  .clip-page .clip-companion-link__icon, .clip-page .clip-audio-player__toggle {
+    color: var(--highlight);
+    background: var(--dark-forest);
+  }
+  .ceramics-page { --paper: #292a24; --highlight: #f2a56f; }
+  .ceramics-page main { background: #242821; }
+  .ceramics-page .site-header { background: rgba(36, 40, 33, 0.96); }
+  .ceramics-page .ceramics-hero {
+    background: radial-gradient(circle at 10% 12%, #54442a 0 9%, transparent 9.3%),
+      radial-gradient(circle at 92% 28%, #263e48 0 12%, transparent 12.3%), #242821;
+  }
+  .ceramics-page .ceramics-hero h1, .ceramics-page .ceramics-coverage-heading h2 { color: var(--ink); }
+  .ceramics-page .media-links { background: #30382f; }
+  .ceramics-page .media-links, .ceramics-page .media-links a + a,
+  .ceramics-page .ceramics-section { border-color: var(--line); }
+  .ceramics-section--dark, .ceramics-page .ceramics-section--dark {
+    color: var(--on-dark); background: #123b37;
+  }
+  .ceramics-section--bioart { background: #3a2d28; }
+  .ceramics-section--studio { background: #263943; }
+  .ceramics-feature__piece--red { background: #735a2e; }
+  .ceramics-feature__piece--blue { background: #514638; }
+  .ceramics-feature__piece--yellow { background: #34576a; }
+  .piece-card__art::before { background: rgba(220, 230, 220, 0.12); }
+  .legacy-page h1, .legacy-page h2, .legacy-page h3, .legacy-page h4,
+  .legacy-page h3 a, .legacy-page h3 a:hover { color: var(--ink); }
+  .contact-card-page { background-image: linear-gradient(rgba(220, 240, 225, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 240, 225, 0.04) 1px, transparent 1px); }
+  .contact-card__conference { background: rgba(223, 255, 112, 0.10); }
+}
